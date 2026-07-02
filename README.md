@@ -64,13 +64,13 @@ curl http://localhost:8080/api/usuarios
 
 El gateway reenvía la petición a una de las instancias registradas para la ruta `/api` usando Round-Robin.
 
-### 3. Enviar heartbeat
+### 3. Probar con el script incluido
 
 ```bash
-echo '{"id": 4}' | nc -u localhost 8505
+./scripts/service-fake.sh
 ```
 
-El health checker actualiza el timestamp de la instancia y responde con un ACK.
+El script registra automáticamente un servicio en `/products` y envía heartbeats UDP cada 5 segundos para mantenerlo activo. Requiere `curl` y `jq` instalados.
 
 ## API
 
@@ -97,6 +97,8 @@ El health checker actualiza el timestamp de la instancia y responde con un ACK.
 ```
 gateway/
 ├── Cargo.toml
+├── scripts/
+│   └── service-fake.sh       # Script de prueba para simular un servicio backend
 ├── src/
 │   ├── main.rs               # Punto de entrada — Data plane
 │   ├── load_balancing.rs     # Trait LoadBalancingStrategy
